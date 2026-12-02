@@ -53,6 +53,13 @@ html {
     max-width: 100%;
 }
 
+html.popup-scroll-locked,
+body.popup-scroll-locked {
+    overflow: hidden !important;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
 body {
     background-color: var(--bg-dark);
     color: var(--text-gray);
@@ -567,6 +574,8 @@ header {
 .scroll-popup-stage.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    background: rgba(4, 6, 12, 0.58);
 }
 
 .popup-card-wrap {

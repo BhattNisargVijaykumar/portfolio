@@ -252,14 +252,21 @@ function initScrollEngine() {
         projects: document.getElementById('projects-popout-shell')
     };
 
-    // Bidirectional reveal observer (animates when scrolling down OR scrolling back up)
+    let isScrollingDown = true;
+
+    // Scroll-down-only reveal observer (never animates when scrolling up)
     if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                } else {
-                    entry.target.classList.remove('in-view');
+                if (entry.isIntersecting && !entry.target.classList.contains('in-view')) {
+                    if (!isScrollingDown) {
+                        entry.target.style.transition = 'none';
+                        entry.target.classList.add('in-view');
+                        entry.target.offsetHeight;
+                        entry.target.style.transition = '';
+                    } else {
+                        entry.target.classList.add('in-view');
+                    }
                 }
             });
         }, {
@@ -279,10 +286,49 @@ function initScrollEngine() {
     let lastPopupSection = null;
     let popupTimers = [];
     let isFirstTick = true;
+    let isPopupScrollLocked = false;
+    let programmaticTargetSection = null;
+    let programmaticClearTimer = null;
+    const headerEl = document.querySelector('header');
+    const scrollBlockKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', ' ', 'Home', 'End']);
 
     function clamp01(val) {
         return Math.max(0, Math.min(1, val));
     }
+
+    function preventScrollInput(e) {
+        if (!isPopupScrollLocked) return;
+        if (e.type === 'keydown' && !scrollBlockKeys.has(e.key)) return;
+        e.preventDefault();
+    }
+
+    function lockBackgroundScroll() {
+        if (isPopupScrollLocked) return;
+        isPopupScrollLocked = true;
+
+        const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        if (scrollbarWidth > 0) {
+            document.body.style.paddingRight = `${scrollbarWidth}px`;
+            if (headerEl) headerEl.style.paddingRight = `${scrollbarWidth}px`;
+        }
+
+        document.documentElement.classList.add('popup-scroll-locked');
+        document.body.classList.add('popup-scroll-locked');
+    }
+
+    function unlockBackgroundScroll() {
+        if (!isPopupScrollLocked) return;
+        isPopupScrollLocked = false;
+
+        document.documentElement.classList.remove('popup-scroll-locked');
+        document.body.classList.remove('popup-scroll-locked');
+        document.body.style.paddingRight = '';
+        if (headerEl) headerEl.style.paddingRight = '';
+    }
+
+    window.addEventListener('wheel', preventScrollInput, { passive: false });
+    window.addEventListener('touchmove', preventScrollInput, { passive: false });
+    window.addEventListener('keydown', preventScrollInput, { passive: false });
 
     function clearPopupTimers() {
         popupTimers.forEach((id) => clearTimeout(id));
@@ -291,6 +337,7 @@ function initScrollEngine() {
 
     function resetAllPopups() {
         clearPopupTimers();
+        unlockBackgroundScroll();
         if (popupStage) popupStage.classList.remove('active');
 
         [popupParcel, popupRepricer, popupInvoice].forEach((wrap) => {
@@ -323,6 +370,7 @@ function initScrollEngine() {
     function playParcelPopup() {
         if (!popupStage || !popupParcel) return;
         resetAllPopups();
+        lockBackgroundScroll();
 
         if (parcelStatusText) parcelStatusText.textContent = 'DISPATCHING PARCEL FROM AHMEDABAD HUB...';
         popupStage.classList.add('active');
@@ -349,6 +397,7 @@ function initScrollEngine() {
     function playRepricerPopup() {
         if (!popupStage || !popupRepricer) return;
         resetAllPopups();
+        lockBackgroundScroll();
 
         if (repStatus) repStatus.textContent = 'PYTHON REPRICER SCANNING COMPETITOR...';
         if (repBadge) repBadge.textContent = 'SCANNING';
@@ -383,6 +432,7 @@ function initScrollEngine() {
     function playInvoicePopup() {
         if (!popupStage || !popupInvoice || !invoiceCard) return;
         resetAllPopups();
+        lockBackgroundScroll();
 
         if (invoiceStatusText) invoiceStatusText.textContent = 'INSPECTING INVOICE #INV-2026-PY...';
         if (invoiceStamp) invoiceStamp.textContent = 'RECONCILING';
@@ -410,8 +460,24 @@ function initScrollEngine() {
             lastPopupSection = currentSectionId;
             return;
         }
+
+        // Wait until programmatic nav scroll reaches its target section before checking
+        if (programmaticTargetSection && currentSectionId !== programmaticTargetSection) {
+            return;
+        }
+        if (programmaticTargetSection && currentSectionId === programmaticTargetSection) {
+            programmaticTargetSection = null;
+            clearTimeout(programmaticClearTimer);
+        }
+
         if (currentSectionId === lastPopupSection) return;
         lastPopupSection = currentSectionId;
+
+        // Stop all section transition animations when scrolling UP
+        if (!isScrollingDown) {
+            resetAllPopups();
+            return;
+        }
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             triggerSectionPopOut(currentSectionId);
@@ -428,6 +494,20 @@ function initScrollEngine() {
             resetAllPopups();
         }
     }
+
+    // Prevent intermediate popups from locking scroll mid-way during nav anchor jumps
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+            const targetId = anchor.getAttribute('href').slice(1);
+            if (!targetId) return;
+            resetAllPopups();
+            programmaticTargetSection = targetId;
+            clearTimeout(programmaticClearTimer);
+            programmaticClearTimer = setTimeout(() => {
+                programmaticTargetSection = null;
+            }, 1200);
+        });
+    });
 
     function updateScrollSpyAndPopups() {
         const scrollMid = window.scrollY + window.innerHeight * 0.44;
@@ -471,7 +551,13 @@ function initScrollEngine() {
         const delta = currentY - lastScrollY;
         lastScrollY = currentY;
 
-        scrollCanvasVelocity = Math.max(-10, Math.min(10, delta * 0.25));
+        if (delta > 0) {
+            isScrollingDown = true;
+            scrollCanvasVelocity = Math.min(10, delta * 0.25);
+        } else if (delta < 0) {
+            isScrollingDown = false;
+            scrollCanvasVelocity = 0;
+        }
 
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progressBar) {

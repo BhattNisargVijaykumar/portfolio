@@ -3,761 +3,1192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Primary SEO Meta Tags -->
-    <title>Nisarg Bhatt | Portfolio - Web Developer & Freelance Consultant</title>
-    <meta name="title" content="Nisarg Bhatt | Portfolio - Web Developer & Freelance Consultant">
-    <meta name="description" content="Welcome to the professional portfolio of Nisarg Bhatt. I build premium, pixel-perfect, and high-performance web applications using modern design trends.">
-    <meta name="keywords" content="Nisarg Bhatt, Portfolio, Web Developer, Frontend Engineer, UI/UX Designer, React, JavaScript, HTML, CSS">
-    
+    <title>Nisarg Bhatt | Python Software Developer (PHP / Magento, Data & AI)</title>
+    <meta name="title" content="Nisarg Bhatt | Python Software Developer (PHP / Magento, Data & AI)">
+    <meta name="description" content="Python Software Engineer with 4+ years of Ahmedabad-based USA enterprise experience combining Python (majority stack) with PHP/Magento 2 — building product repricers, data analytics pipelines, automated invoice systems, and AI workflows.">
+    <meta name="keywords" content="Nisarg Bhatt, Python Developer, Python Software Engineer, PHP Developer, Magento 2, Product Repricer, Data Analyst, Invoice Automation, AI Developer, Claude, Antigravity, ChatGPT, Ahmedabad">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nisarg-bhatt.dev/">
-    <meta property="og:title" content="Nisarg Bhatt | Portfolio - Web Developer">
-    <meta property="og:description" content="Welcome to the professional portfolio of Nisarg Bhatt. Exploring next-gen digital design and interfaces.">
+    <meta property="og:title" content="Nisarg Bhatt | Python & PHP Software Engineer — Data, Repricer & AI">
+    <meta property="og:description" content="4+ years shipping USA enterprise systems with Python (primary), PHP/Magento 2, automated invoicing, multi-SKU repricers, and AI developer tools.">
     <meta property="og:image" content="./assets/nisarg_site_mockup.png">
-    
+
     <!-- CSS stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Global Header Navigation -->
+    <!-- ==========================================
+         GLOBAL ANIMATED ASCII, BINARY & PYTHON/PHP CANVAS BACKDROP
+         ========================================== -->
+    <canvas id="dev-bg-canvas" aria-hidden="true"></canvas>
+    <div class="dev-grid-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+    <!-- ==========================================
+         SCROLL-TRIGGERED POPUP STAGE (Non-blocking)
+         Shows on section change (Scroll Up & Down),
+         delivers / breaks / reprices, pops out section, then hides
+         ========================================== -->
+    <div id="scroll-popup-stage" class="scroll-popup-stage" aria-hidden="true">
+        <!-- 1. Parcel Delivery Popup (Experience) -->
+        <div id="popup-parcel" class="popup-card-wrap">
+            <div class="seq-hud-tag">
+                <span class="pulse-dot"></span>
+                <span id="parcel-status-text">DISPATCHING PARCEL FROM AHMEDABAD HUB...</span>
+            </div>
+            <div class="delivery-track popup-track">
+                <div class="route-node origin">
+                    <span class="node-code">AMD</span>
+                    <span class="node-label">Ahmedabad</span>
+                </div>
+                <div class="route-line">
+                    <div class="route-progress" id="parcel-route-progress"></div>
+                    <div class="moving-parcel-wrap" id="moving-parcel-wrap">
+                        <div class="parcel-box-3d" id="parcel-box-3d">
+                            <div class="parcel-flap flap-left"></div>
+                            <div class="parcel-flap flap-right"></div>
+                            <div class="parcel-body">
+                                <div class="parcel-tape"></div>
+                                <div class="parcel-label">
+                                    <span class="pl-code">PKG-PY-4Y</span>
+                                    <span class="pl-sub">PY3 + PHP8</span>
+                                </div>
+                            </div>
+                            <div class="parcel-burst" id="parcel-burst">
+                                <span class="burst-chip py-chip">PYTHON 3 ★</span>
+                                <span class="burst-chip php-chip">PHP 8 / MAGENTO</span>
+                                <span class="burst-chip">4+ YRS USA EXP</span>
+                                <span class="burst-chip">EXPERIENCE OUT!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-node destination">
+                    <span class="node-code">USA</span>
+                    <span class="node-label">Delivered</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Price-Change Repricer Popup (Services) -->
+        <div id="popup-repricer" class="popup-card-wrap">
+            <div class="seq-hud-tag cyan">
+                <span class="pulse-dot"></span>
+                <span id="repricer-popup-status">PYTHON REPRICER SCANNING COMPETITOR...</span>
+            </div>
+            <div class="repricer-popup-card">
+                <div class="rpc-top">
+                    <span class="rpc-sku">SKU #US-ELEC-104</span>
+                    <span class="rpc-badge" id="popup-rep-badge">SCANNING</span>
+                </div>
+                <div class="rpc-price-row">
+                    <div class="rpc-col">
+                        <span class="rpc-lbl">COMPETITOR</span>
+                        <span class="rpc-comp">$64.50</span>
+                    </div>
+                    <span class="rpc-arrow">→</span>
+                    <div class="rpc-col">
+                        <span class="rpc-lbl">PYTHON OPTIMAL</span>
+                        <span class="rpc-opt" id="popup-rep-price">$64.50</span>
+                    </div>
+                    <div class="rpc-col">
+                        <span class="rpc-lbl">MARGIN</span>
+                        <span class="rpc-mrg" id="popup-rep-margin">+20.0%</span>
+                    </div>
+                </div>
+                <div class="rpc-bars">
+                    <span style="--h: 55%"></span>
+                    <span style="--h: 82%"></span>
+                    <span style="--h: 64%"></span>
+                    <span style="--h: 94%"></span>
+                    <span style="--h: 76%"></span>
+                    <span style="--h: 90%"></span>
+                </div>
+                <div class="rpc-foot">🐍 Python Price Engine ⇄ 🐘 Magento 2 PHP Sync</div>
+            </div>
+        </div>
+
+        <!-- 3. Broken Invoice Popup (Projects) -->
+        <div id="popup-invoice" class="popup-card-wrap">
+            <div class="seq-hud-tag warning">
+                <span class="pulse-dot amber"></span>
+                <span id="invoice-status-text">INSPECTING INVOICE #INV-2026-PY...</span>
+            </div>
+            <div class="invoice-stage-wrap">
+                <div class="invoice-fracture-card" id="invoice-fracture-card">
+                    <div class="invoice-half invoice-top">
+                        <div class="inv-header">
+                            <div>
+                                <span class="inv-id">INVOICE #INV-2026-PY</span>
+                                <span class="inv-date">RUNTIME: PYTHON 3 ⇄ PHP / MAGENTO 2</span>
+                            </div>
+                            <span class="inv-stamp" id="inv-stamp">RECONCILING</span>
+                        </div>
+                        <div class="inv-rows">
+                            <div class="inv-row"><span>01. Python Multi-SKU Repricer &amp; ETL</span><span>PYTHON 3</span></div>
+                            <div class="inv-row"><span>02. Magento 2 Invoice &amp; ERP Engine</span><span>PHP 8.3</span></div>
+                        </div>
+                    </div>
+
+                    <svg class="invoice-crack-svg" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline class="crack-path" points="0,13 42,6 88,20 136,5 184,21 232,8 278,19 326,4 374,18 420,12" />
+                    </svg>
+
+                    <div class="invoice-half invoice-bottom">
+                        <div class="inv-rows">
+                            <div class="inv-row"><span>03. Product Catalog Data Analytics</span><span>PANDAS / SQL</span></div>
+                            <div class="inv-row"><span>04. AI Dev Suite (Claude / Antigravity)</span><span>ACTIVE</span></div>
+                        </div>
+                        <div class="inv-footer">
+                            <span>TOTAL SHIPPED</span>
+                            <span class="inv-total">POPPING OUT PROJECTS...</span>
+                        </div>
+                    </div>
+
+                    <div class="invoice-shards" aria-hidden="true">
+                        <span class="shard s1 py-shard">def reprice()</span>
+                        <span class="shard s2 php-shard">&lt;?php ?&gt;</span>
+                        <span class="shard s3">01001110</span>
+                        <span class="shard s4 py-shard">import pandas</span>
+                        <span class="shard s5">INV_OK</span>
+                        <span class="shard s6">AI::RUN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PROJECT ARCHITECTURE MODAL
+         ========================================== -->
+    <div id="project-modal" class="dev-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+        <div class="dev-modal-backdrop" id="modal-backdrop"></div>
+        <div class="dev-modal-dialog">
+            <div class="dev-modal-topbar">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="dev-modal-filename" id="modal-filename">architecture.py</span>
+                <button type="button" class="dev-modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+            </div>
+            <div class="dev-modal-body">
+                <div class="modal-tags" id="modal-tags"></div>
+                <h2 class="modal-title" id="modal-project-title">Project Title</h2>
+                <p class="modal-summary" id="modal-summary"></p>
+                <div class="modal-sections">
+                    <div class="modal-box">
+                        <h4>Engineering Challenge</h4>
+                        <p id="modal-challenge"></p>
+                    </div>
+                    <div class="modal-box">
+                        <h4>Architecture &amp; Delivery</h4>
+                        <ul id="modal-bullets" class="modal-bullets"></ul>
+                    </div>
+                </div>
+                <div class="modal-metrics" id="modal-metrics"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         GLOBAL HEADER NAVIGATION + SCROLL PROGRESS
+         ========================================== -->
     <header>
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+        </div>
         <div class="container nav-wrapper">
-            <a href="#home" class="logo" id="logo">Nisarg Bhatt</a>
-            
+            <a href="#home" class="logo dev-logo" id="logo">
+                <span class="logo-bracket">def </span>nisarg_bhatt()<span class="logo-bracket">:</span>
+                <span class="logo-cursor" aria-hidden="true">_</span>
+            </a>
+
             <nav class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link active" data-screen="home">Home</a>
-                <a href="#experience" class="nav-link" data-screen="experience">Experience</a>
-                <a href="#services" class="nav-link" data-screen="services">Services</a>
-                <a href="#projects" class="nav-link" data-screen="projects">Projects</a>
-                <a href="#contact" class="nav-link" data-screen="contact">Contact</a>
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                <a href="#services" class="nav-link" data-section="services">Services</a>
+                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
             </nav>
 
             <div class="nav-actions">
+                <span class="header-sys-pill" title="Primary Python + PHP Commerce & AI Stack">
+                    <span class="sys-dot"></span> PYTHON 3 • PHP 8 • AI
+                </span>
                 <a href="#contact" class="nav-btn-hire">Hire Me</a>
                 <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Screens Container -->
+    <!-- Single-Page Vertical Scroll Main Container -->
     <main id="main-content">
 
         <!-- ==========================================
-           SCREEN 1: HOME
+           SECTION 1: HOME
            ========================================== -->
-        <div id="screen-home" class="screen active">
-            <section class="hero-section">
-                <div class="container">
-                    <!-- Freelance Badge -->
-                    <div class="badge-wrapper">
-                        <span class="badge badge-freelance">
-                            <span class="badge-dot"></span>
-                            AVAILABLE FOR FREELANCE PROJECTS
-                        </span>
-                    </div>
+        <section id="home" class="page-section hero-section">
+            <div class="container">
 
-                    <!-- Hero Headings -->
-                    <h1 class="hero-title">
-                        Nisarg Bhatt <span class="gradient-text">|</span> Web Developer & Freelance Consultant
-                    </h1>
-                    <p class="hero-subtitle">
-                        4 Years of Enterprise Experience at Cybercom Creation. Building high-performance, scalable web solutions that drive business growth and technical excellence.
-                    </p>
-
-                    <!-- Hero CTA Buttons -->
-                    <div class="hero-actions">
-                        <a href="#contact" class="btn btn-primary">Hire Me for Your Next Project</a>
-                        <a href="#projects" class="btn btn-outline">View My Work</a>
-                    </div>
-
-                    <!-- Highlight Cards (Grid of 3) -->
-                    <div class="stats-grid">
-                        <!-- Experience Card -->
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                            </div>
-                            <div class="stat-content">
-                                <span class="stat-category">Experience</span>
-                                <h3 class="stat-title">4+ Years</h3>
-                                <p class="stat-desc">Enterprise-grade development at Cybercom Creation.</p>
-                            </div>
+                <!-- Developer Identity Split Hero -->
+                <div class="dev-hero-grid">
+                    <!-- Left: Python-First Developer Pitch -->
+                    <div class="dev-hero-left scroll-reveal" data-reveal="left">
+                        <div class="badge-wrapper hero-badge-left">
+                            <span class="badge badge-freelance mono-badge">
+                                <span class="badge-dot"></span>
+                                ~/nisarg $ python3 portfolio.py --stack="Python + PHP" --exp="4+ yrs"
+                            </span>
                         </div>
 
-                        <!-- Portfolio Card -->
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
-                            </div>
-                            <div class="stat-content">
-                                <span class="stat-category">Portfolio</span>
-                                <h3 class="stat-title">10+ Projects</h3>
-                                <p class="stat-desc">Successfully delivered complex web solutions globally.</p>
-                            </div>
+                        <h1 class="hero-title hero-title-left">
+                            <span class="python-highlight">Python</span> Software Developer <span class="gradient-text">&amp; Commerce Architect</span>
+                        </h1>
+
+                        <div class="typing-role-bar">
+                            <span class="prompt-arrow">&gt;&gt;&gt;</span>
+                            <span class="role-prefix">Core Focus:</span>
+                            <span class="typed-text" id="typed-role">Python Automation, Repricers &amp; Data</span>
+                            <span class="typed-cursor">|</span>
                         </div>
 
-                        <!-- Location Card -->
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            </div>
-                            <div class="stat-content">
-                                <span class="stat-category">Location</span>
-                                <h3 class="stat-title">India & Remote</h3>
-                                <p class="stat-desc">Providing seamless remote collaboration for global clients and teams.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- Home-specific Footer -->
-            <footer class="footer">
-                <div class="container footer-grid">
-                    <div class="footer-brand">
-                        <span class="logo">Nisarg Bhatt</span>
-                        <p class="footer-desc">
-                            Building the future of the web with precision, scalability, and technical mastery.
+                        <p class="hero-subtitle hero-subtitle-left">
+                            <strong>Python-first Software Engineer</strong> with <strong>4+ years</strong> of experience at an <strong>Ahmedabad-based USA enterprise company</strong>. Today my primary stack is <strong>Python</strong> for data analytics, high-scale <strong>product repricers</strong>, automation, and AI workflows — paired with deep production expertise in <strong>PHP &amp; Magento 2</strong> e-commerce and <strong>automated invoice systems</strong>.
                         </p>
+
+                        <!-- Combined Python + PHP Weight Indicator -->
+                        <div class="dual-stack-bar" aria-label="Technology focus distribution">
+                            <div class="ds-head">
+                                <span class="ds-label-py">🐍 Python (Majority Stack — Data, Repricer, AI &amp; APIs)</span>
+                                <span class="ds-label-php">🐘 PHP / Magento 2 (E-Commerce &amp; Invoicing)</span>
+                            </div>
+                            <div class="ds-track">
+                                <div class="ds-fill-py"><span>70% Python</span></div>
+                                <div class="ds-fill-php"><span>30% PHP</span></div>
+                            </div>
+                        </div>
+
+                        <div class="hero-actions hero-actions-left">
+                            <a href="#experience" class="btn btn-primary">Scroll to Experience ↓</a>
+                            <a href="#projects" class="btn btn-invoice-trigger">Scroll to Projects ↓</a>
+                            <a href="#contact" class="btn btn-outline">Hire Me</a>
+                        </div>
                     </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Links</h4>
-                        <ul class="footer-links">
-                            <li><a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://github.com/BhattNisargVijaykumar" target="_blank">GitHub</a></li>
-                            <li><a href="https://www.instagram.com/nisarg._bhatt._" target="_blank">Instagram</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Contact</h4>
-                        <p class="footer-info">Based in India. Available for Remote Work globally.</p>
-                        <p class="footer-email">bhattnisargv@gmail.com</p>
+
+                    <!-- Right: Animated Live Python + PHP IDE Window -->
+                    <div class="dev-hero-right scroll-reveal" data-reveal="right">
+                        <div class="ide-window">
+                            <div class="ide-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="ide-tabs">
+                                    <button type="button" class="ide-tab active" data-tab="profile">developer.py</button>
+                                    <button type="button" class="ide-tab" data-tab="php">invoice_bridge.php</button>
+                                    <button type="button" class="ide-tab" data-tab="ai">ai_agents.json</button>
+                                </div>
+                            </div>
+
+                            <div class="ide-body">
+                                <!-- Tab 1: developer.py -->
+                                <pre class="ide-code active" id="ide-tab-profile"><code><span class="tk-cmt"># Primary Stack: Python Software Engineer</span>
+<span class="tk-kw">from</span> dataclasses <span class="tk-kw">import</span> dataclass
+
+<span class="tk-fn">@dataclass</span>
+<span class="tk-kw">class</span> <span class="tk-cls">PythonDeveloper</span>:
+    name: <span class="tk-cls">str</span> = <span class="tk-str">"Nisarg Bhatt"</span>
+    base: <span class="tk-cls">str</span> = <span class="tk-str">"Ahmedabad, IN (USA Company)"</span>
+    exp_years: <span class="tk-cls">str</span> = <span class="tk-str">"4+ Years Production"</span>
+    primary_lang: <span class="tk-cls">str</span> = <span class="tk-str">"Python 3 (Majority Focus)"</span>
+    commerce_lang: <span class="tk-cls">str</span> = <span class="tk-str">"PHP 8 / Magento 2"</span>
+    systems: <span class="tk-cls">tuple</span> = (
+        <span class="tk-str">"multi_sku_repricer"</span>,
+        <span class="tk-str">"product_data_analytics"</span>,
+        <span class="tk-str">"invoice_erp_automation"</span>,
+    )
+    ai_tools: <span class="tk-cls">list</span> = [<span class="tk-str">"Claude"</span>, <span class="tk-str">"Antigravity"</span>, <span class="tk-str">"ChatGPT"</span>]</code></pre>
+
+                                <!-- Tab 2: invoice_bridge.php -->
+                                <pre class="ide-code" id="ide-tab-php"><code><span class="tk-cmt">// Commerce Core: PHP 8 + Magento 2 Bridge</span>
+<span class="tk-kw">&lt;?php</span>
+<span class="tk-kw">namespace</span> <span class="tk-cls">Nisarg\CommerceBridge</span>;
+
+<span class="tk-kw">final class</span> <span class="tk-cls">InvoiceRepricerSync</span> {
+    <span class="tk-kw">public function</span> <span class="tk-fn">syncFromPython</span>(<span class="tk-kw">array</span> <span class="tk-var">$skuPayload</span>): <span class="tk-kw">bool</span> {
+        <span class="tk-var">$this</span>-&gt;repricer-&gt;<span class="tk-fn">applyOptimalPrices</span>(<span class="tk-var">$skuPayload</span>);
+        <span class="tk-var">$invoice</span> = <span class="tk-var">$this</span>-&gt;invoiceService-&gt;<span class="tk-fn">prepareAndHeal</span>();
+        <span class="tk-kw">return</span> <span class="tk-var">$this</span>-&gt;erpClient-&gt;<span class="tk-fn">dispatch</span>(<span class="tk-var">$invoice</span>);
+    }
+}</code></pre>
+
+                                <!-- Tab 3: ai_agents.json -->
+                                <pre class="ide-code" id="ide-tab-ai"><code>{
+  <span class="tk-str">"primary_runtime"</span>: <span class="tk-str">"Python 3.12 (FastAPI, Pandas, Asyncio)"</span>,
+  <span class="tk-str">"secondary_runtime"</span>: <span class="tk-str">"PHP 8.3 (Magento 2 Modules &amp; Invoices)"</span>,
+  <span class="tk-str">"ai_copilot_stack"</span>: {
+    <span class="tk-str">"claude"</span>: <span class="tk-str">"Python/PHP architecture &amp; invoice debugging"</span>,
+    <span class="tk-str">"antigravity"</span>: <span class="tk-str">"Autonomous multi-file builds &amp; UI animation"</span>,
+    <span class="tk-str">"chatgpt"</span>: <span class="tk-str">"Pandas ETL scripts &amp; SQL data analysis"</span>
+  },
+  <span class="tk-str">"status"</span>: <span class="tk-str">"PYTHON_ENGINE_ONLINE"</span>
+}</code></pre>
+                            </div>
+
+                            <div class="ide-statusbar">
+                                <span><span class="status-led"></span> python3.12 + php8.3</span>
+                                <span>ASCII: 0x50 0x59</span>
+                                <span>01010000 01011001</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="container footer-bottom">
-                    <p class="copyright">&copy; 2026 Nisarg Bhatt. Built with precision.</p>
+
+                <!-- Animated Python ⇄ PHP Dual-Runtime Bridge -->
+                <div class="py-php-bridge scroll-reveal" data-reveal="up" aria-label="Animated Python and PHP dual-technology pipeline">
+                    <div class="bridge-node py-node">
+                        <div class="bn-badge">MAJORITY STACK</div>
+                        <div class="bn-title">🐍 Python 3 Engine</div>
+                        <div class="bn-sub">Product Repricer • Pandas Data Analytics • Automation &amp; AI Pipelines</div>
+                    </div>
+
+                    <div class="bridge-conduit">
+                        <div class="conduit-line">
+                            <span class="data-packet pkt-py" title="Python Data Packet">PY.df</span>
+                            <span class="data-packet pkt-php" title="PHP Invoice Packet">PHP.inv</span>
+                        </div>
+                        <span class="conduit-label">ASYNC JSON / REST / SQL BRIDGE</span>
+                    </div>
+
+                    <div class="bridge-node php-node">
+                        <div class="bn-badge php">COMMERCE CORE</div>
+                        <div class="bn-title">🐘 PHP 8 &amp; Magento 2</div>
+                        <div class="bn-sub">E-Commerce Storefronts • Automated Invoicing • ERP &amp; Order Workflows</div>
+                    </div>
                 </div>
-            </footer>
-        </div>
+
+                <!-- Core Engineering Highlight Cards (Grid of 3) -->
+                <div class="stats-grid">
+                    <div class="stat-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.05s;">
+                        <div class="stat-icon py-accent">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-category">Primary Language • Python</span>
+                            <h3 class="stat-title">Python + PHP</h3>
+                            <p class="stat-desc">Python leads my daily engineering for data, repricing &amp; AI, backed by 4+ years of PHP/Magento 2.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.14s;">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-category">Repricer &amp; Data Analyst</span>
+                            <h3 class="stat-title">50K+ SKUs</h3>
+                            <p class="stat-desc">Python ETL pipelines, automated multi-product repricing, invoice auditing &amp; SQL analytics.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.23s;">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-category">Ahmedabad → USA Enterprise</span>
+                            <h3 class="stat-title">4+ Years</h3>
+                            <p class="stat-desc">Shipping reliable production platforms, billing automation &amp; AI-accelerated tools.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Python, AI & PHP Developer Tools Showcase -->
+                <div class="ai-tools-showcase scroll-reveal" data-reveal="scale">
+                    <div class="section-header-compact">
+                        <span class="badge mono-badge">PYTHON • AI AGENTS • PHP TOOLCHAIN</span>
+                        <h2 class="showcase-heading">Python-Driven Engineering &amp; <span class="gradient-text">AI Toolchain</span></h2>
+                        <p class="showcase-sub">Scroll down to watch the Parcel deliver my Experience, live Repricer simulations, and the Invoice fracture into Projects.</p>
+                    </div>
+
+                    <!-- Animated Tool Nodes Grid -->
+                    <div class="ai-orbit-grid five-cols">
+                        <div class="ai-tool-card py-featured" style="--float-delay: 0s;">
+                            <div class="ai-tool-glow python-glow"></div>
+                            <div class="ai-tool-icon python-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 2c-3 0-4 1.3-4 3v2h5v1H6c-2 0-3 1.5-3 4s1 4 3 4h2v-2.5c0-1.7 1.3-3 3-3h5c1.5 0 2.5-1 2.5-2.5V5c0-1.7-1.5-3-4-3h-2.5z"/>
+                                    <path d="M12 22c3 0 4-1.3 4-3v-2h-5v-1h7c2 0 3-1.5 3-4s-1-4-3-4h-2v2.5c0 1.7-1.3 3-3 3H8c-1.5 0-2.5 1-2.5 2.5V19c0 1.7 1.5 3 4 3H12z"/>
+                                </svg>
+                            </div>
+                            <div class="ai-tool-meta">
+                                <span class="ai-tool-badge py-tag">PRIMARY STACK</span>
+                                <h4>Python 3</h4>
+                                <p>Majority daily stack: repricer workers, Pandas SKU analytics, FastAPI &amp; automation.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-tool-card" style="--float-delay: 0.3s;">
+                            <div class="ai-tool-glow claude-glow"></div>
+                            <div class="ai-tool-icon claude-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="ai-tool-meta">
+                                <span class="ai-tool-badge">AI ARCHITECT</span>
+                                <h4>Claude</h4>
+                                <p>Deep Python &amp; PHP refactoring, invoice edge-case debugging &amp; system design.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-tool-card" style="--float-delay: 0.6s;">
+                            <div class="ai-tool-glow agy-glow"></div>
+                            <div class="ai-tool-icon agy-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <polygon points="12 2 22 19 12 15 2 19 12 2"/>
+                                    <circle cx="12" cy="11" r="2"/>
+                                </svg>
+                            </div>
+                            <div class="ai-tool-meta">
+                                <span class="ai-tool-badge">AGENTIC IDE</span>
+                                <h4>Antigravity</h4>
+                                <p>Autonomous multi-file engineering, interactive UI animations &amp; rapid feature shipping.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-tool-card" style="--float-delay: 0.9s;">
+                            <div class="ai-tool-glow gpt-glow"></div>
+                            <div class="ai-tool-icon gpt-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z"/>
+                                    <path d="M12 8l4 2.3v4.4L12 17l-4-2.3v-4.4L12 8z"/>
+                                </svg>
+                            </div>
+                            <div class="ai-tool-meta">
+                                <span class="ai-tool-badge">DATA &amp; SQL AI</span>
+                                <h4>ChatGPT</h4>
+                                <p>Python data cleaning scripts, SQL queries &amp; repricer margin formula validation.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-tool-card" style="--float-delay: 1.2s;">
+                            <div class="ai-tool-glow magento-glow"></div>
+                            <div class="ai-tool-icon magento-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 2L3 7v10l3 1.7V9l6-3.5L18 9v9.7l3-1.7V7l-9-5z"/>
+                                    <path d="M12 10.5l-3 1.7v7.3l3 1.7 3-1.7v-7.3l-3-1.7z"/>
+                                </svg>
+                            </div>
+                            <div class="ai-tool-meta">
+                                <span class="ai-tool-badge">COMMERCE CORE</span>
+                                <h4>PHP &amp; Magento 2</h4>
+                                <p>Custom Magento modules, automated invoice systems, checkout &amp; ERP APIs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infinite Animated Developer Tech Marquee -->
+                    <div class="dev-marquee-wrap" aria-label="Developer tools and technologies">
+                        <div class="dev-marquee-track">
+                            <span class="marquee-pill py-pill"><span class="mp-dot py"></span>Python 3 (Primary)</span>
+                            <span class="marquee-pill"><span class="mp-dot py"></span>Pandas / NumPy ETL</span>
+                            <span class="marquee-pill"><span class="mp-dot py"></span>FastAPI / Automation</span>
+                            <span class="marquee-pill php-pill"><span class="mp-dot php"></span>PHP 8.x &amp; Magento 2</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Product Repricer Engine</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Invoice &amp; ERP Systems</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Claude AI</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Antigravity</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>ChatGPT</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>MySQL / Data Analytics</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>REST &amp; GraphQL</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Docker &amp; Git</span>
+                            <!-- Duplicate for seamless loop -->
+                            <span class="marquee-pill py-pill"><span class="mp-dot py"></span>Python 3 (Primary)</span>
+                            <span class="marquee-pill"><span class="mp-dot py"></span>Pandas / NumPy ETL</span>
+                            <span class="marquee-pill"><span class="mp-dot py"></span>FastAPI / Automation</span>
+                            <span class="marquee-pill php-pill"><span class="mp-dot php"></span>PHP 8.x &amp; Magento 2</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Product Repricer Engine</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Invoice &amp; ERP Systems</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Claude AI</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Antigravity</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>ChatGPT</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>MySQL / Data Analytics</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>REST &amp; GraphQL</span>
+                            <span class="marquee-pill"><span class="mp-dot"></span>Docker &amp; Git</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll Down Cue -->
+                <div class="scroll-cue">
+                    <span>SCROLL DOWN FOR PARCEL DELIVERY &amp; EXPERIENCE</span>
+                    <span class="scroll-cue-arrow">↓</span>
+                </div>
+            </div>
+        </section>
 
         <!-- ==========================================
-           SCREEN 2: SERVICES
+           SECTION 2: EXPERIENCE (Delivered by Parcel Popup)
            ========================================== -->
-        <div id="screen-services" class="screen">
-            <section class="services-hero">
-                <div class="container text-center">
-                    <div class="badge-wrapper">
-                        <span class="badge badge-services">PROFESSIONAL PORTFOLIO</span>
+        <section id="experience" class="page-section experience-hero">
+            <div class="container section-popout-shell" id="experience-popout-shell">
+                <div class="manifest-pill-bar scroll-reveal" data-reveal="up">
+                    <span>📦 PARCEL DELIVERED • AHMEDABAD → USA ENTERPRISE MANIFEST UNBOXED</span>
+                </div>
+                <div class="badge-wrapper text-center scroll-reveal" data-reveal="up">
+                    <span class="badge badge-journey mono-badge">CAREER MANIFEST</span>
+                </div>
+                <h2 class="experience-title text-center scroll-reveal" data-reveal="up">Engineering <span class="gradient-text">Experience</span></h2>
+                <p class="experience-subtitle text-center scroll-reveal" data-reveal="up">
+                    4+ years building at an Ahmedabad-based USA e-commerce company — <strong>Python (majority)</strong> and <strong>PHP / Magento 2</strong>.
+                </p>
+
+                <!-- Timeline Container -->
+                <div class="timeline-container">
+                    <!-- Job 1: 4+ Years Ahmedabad-based USA Company -->
+                    <div class="timeline-card scroll-reveal" data-reveal="left">
+                        <div class="timeline-year">4+ YEARS • PRESENT (PYTHON MAJORITY + PHP)</div>
+                        <div class="timeline-body">
+                            <div class="timeline-header-flex">
+                                <div>
+                                    <h3 class="timeline-role">Software Engineer — Python, Data Systems &amp; Magento PHP</h3>
+                                    <h4 class="timeline-company">USA-Based Enterprise E-Commerce Company (Ahmedabad Operations)</h4>
+                                </div>
+                                <span class="timeline-loc-pill">🇮🇳 Ahmedabad ↔ 🇺🇸 USA</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Building and scaling high-volume US e-commerce infrastructure. Currently centered on <strong>Python</strong> for automation, product repricing, data analytics, and AI tooling, tightly integrated with <strong>Magento 2 &amp; PHP</strong> order and billing workflows.
+                            </p>
+                            <ul class="timeline-highlights">
+                                <li><strong>Python Repricer &amp; Automation (Primary):</strong> Built Python scripts, async workers, and feed processors repricing tens of thousands of products daily with margin guardrails.</li>
+                                <li><strong>Product Data Analyst Ops:</strong> Used Python (Pandas) &amp; SQL to clean SKU catalogs, map vendor attributes, track sales velocity, and surface pricing intelligence.</li>
+                                <li><strong>Magento 2 PHP &amp; Invoice Systems:</strong> Engineered automated invoice generation, tax rules, credit memos, broken-invoice healing, and ERP order-to-parcel sync.</li>
+                                <li><strong>AI-Augmented Delivery:</strong> Integrated <strong>Claude</strong>, <strong>Antigravity</strong>, and <strong>ChatGPT</strong> into daily Python/PHP development, SQL optimization, and QA.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <h1 class="services-title">Services & <span class="italic-gradient">Freelance Solutions</span></h1>
-                    <p class="services-subtitle">
-                        Tailored digital experiences engineered with precision. From corporate ecosystems to high-performance web applications, I deliver results that define industry standards.
-                    </p>
 
-                    <!-- Services Grid (6 cards) -->
-                    <div class="services-grid">
-                        <!-- Card 1 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path><path d="M12 8V16"></path><path d="M8 12H16"></path></svg>
+                    <!-- Job 2 -->
+                    <div class="timeline-card scroll-reveal" data-reveal="right">
+                        <div class="timeline-year">FOUNDATION &amp; WEB ENGINEERING</div>
+                        <div class="timeline-body">
+                            <div class="timeline-header-flex">
+                                <div>
+                                    <h3 class="timeline-role">PHP &amp; Full-Stack Web Developer</h3>
+                                    <h4 class="timeline-company">Web Platforms, APIs &amp; Data Utilities</h4>
+                                </div>
+                                <span class="timeline-loc-pill">Full-Stack</span>
                             </div>
-                            <h3 class="service-name">Web Design</h3>
-                            <p class="service-desc">Drafting high-fidelity, minimalist interfaces that prioritize user journey and brand identity. Focus on glassmorphism and modern aesthetics.</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                            </div>
-                            <h3 class="service-name">Web Development</h3>
-                            <p class="service-desc">Full-stack engineering using React, Next.js, and Node.js. Scalable architectures optimized for speed, security, and technical SEO.</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-
-                        <!-- Card 3 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                            </div>
-                            <h3 class="service-name">App Development</h3>
-                            <p class="service-desc">Native-feel cross-platform mobile applications that provide seamless performance across iOS and Android ecosystems.</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-
-                        <!-- Card 4 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                            </div>
-                            <h3 class="service-name">SEO Optimization</h3>
-                            <p class="service-desc">Strategic technical and content-based SEO to drive organic traffic and dominate search engine result pages (SERPs).</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-
-                        <!-- Card 5 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-                            </div>
-                            <h3 class="service-name">Logo Design</h3>
-                            <p class="service-desc">Creating iconic visual anchors. Minimalist logos designed with mathematical precision to endure evolving market trends.</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-
-                        <!-- Card 6 -->
-                        <div class="service-card">
-                            <div class="service-icon">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
-                            </div>
-                            <h3 class="service-name">Digital Marketing</h3>
-                            <p class="service-desc">Data-driven marketing campaigns focused on ROI. Precise targeting and conversion rate optimization (CRO) strategies.</p>
-                            <a href="#contact" class="service-link">
-                                Book a Consultation
-                                <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
+                            <p class="timeline-desc">
+                                Developed custom PHP/MySQL web apps, REST API integrations, Python automation scripts, and responsive JavaScript interfaces.
+                            </p>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- Why Choose Me Section -->
-            <section class="advantage-section">
-                <div class="container">
-                    <div class="badge-wrapper">
-                        <span class="badge badge-advantage">THE ADVANTAGE</span>
+                <!-- Modern Tech & AI Stack Dashboard -->
+                <div class="skills-dashboard scroll-reveal" data-reveal="up" id="skills-dashboard">
+                    <h3 class="dashboard-title text-center">Technical &amp; AI Proficiency</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">🐍 Python 3 (Automation, APIs &amp; Scripting — Primary)</span>
+                                <span class="tech-item-pct">96%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill py-bar" style="--target-width: 96%;"></div></div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">🤖 AI Dev Tools (Claude, Antigravity, ChatGPT)</span>
+                                <span class="tech-item-pct">96%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill" style="--target-width: 96%;"></div></div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">🐘 Magento 2 &amp; PHP 8.x</span>
+                                <span class="tech-item-pct">94%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill" style="--target-width: 94%;"></div></div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">📊 Product Data Analytics (Pandas, MySQL, ETL)</span>
+                                <span class="tech-item-pct">93%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill py-bar" style="--target-width: 93%;"></div></div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">📈 Product Repricer &amp; Pricing Engines</span>
+                                <span class="tech-item-pct">92%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill" style="--target-width: 92%;"></div></div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-header">
+                                <span class="tech-item-name">🧾 Automated Invoicing &amp; ERP Flows</span>
+                                <span class="tech-item-pct">92%</span>
+                            </div>
+                            <div class="tech-progress-bg"><div class="tech-progress-fill" style="--target-width: 92%;"></div></div>
+                        </div>
                     </div>
-                    <h2 class="section-heading text-left">Why Choose Me?</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 3: SERVICES + LIVE REPRICER SIMULATION
+           ========================================== -->
+        <section id="services" class="page-section services-hero">
+            <div class="container text-center section-popout-shell" id="services-popout-shell">
+                <div class="badge-wrapper scroll-reveal" data-reveal="up">
+                    <span class="badge badge-services mono-badge">PYTHON + PHP ENGINEERING CAPABILITIES</span>
+                </div>
+                <h2 class="services-title scroll-reveal" data-reveal="up">Python, Commerce &amp; <span class="italic-gradient">Data Solutions</span></h2>
+                <p class="services-subtitle scroll-reveal" data-reveal="up">
+                    Combining Python automation, data analytics, and AI workflows (my primary daily stack) with 4+ years of PHP &amp; Magento 2 enterprise e-commerce experience.
+                </p>
+
+                <!-- Services Grid (6 cards) -->
+                <div class="services-grid">
+                    <div class="service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.04s;">
+                        <div class="service-icon py-accent">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <h3 class="service-name">Python Engineering &amp; APIs</h3>
+                        <p class="service-desc">High-performance Python 3 services, FastAPI backends, async workers, web scrapers, and automated data/cron pipelines tailored for scale.</p>
+                        <a href="#contact" class="service-link">
+                            Build with Python
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card repricer-service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.1s;">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                        <h3 class="service-name">Python Product Repricers</h3>
+                        <p class="service-desc">Dynamic multi-product repricing engines in Python + PHP — ingesting competitor feeds, enforcing margin floors, and syncing 50K+ SKUs.</p>
+                        <div class="svc-repricer-mini" aria-hidden="true">
+                            <div class="srm-bars">
+                                <span style="--bh: 45%"></span>
+                                <span style="--bh: 80%"></span>
+                                <span style="--bh: 58%"></span>
+                                <span style="--bh: 92%"></span>
+                                <span style="--bh: 68%"></span>
+                            </div>
+                            <div class="srm-readout">
+                                <span class="srm-sku" id="svc-card-sku">SKU-402</span>
+                                <span class="srm-price" id="svc-card-price">$52.00 → $48.95</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="service-link">
+                            Build Repricer
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.16s;">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <h3 class="service-name">Product Data Analytics (Pandas/SQL)</h3>
+                        <p class="service-desc">Data analyst workflows using Python (Pandas/NumPy) and MySQL: catalog normalization, SKU profitability dashboards, and ETL automation.</p>
+                        <a href="#contact" class="service-link">
+                            Explore Data Ops
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.22s;">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <h3 class="service-name">Magento 2 &amp; PHP Systems</h3>
+                        <p class="service-desc">4+ years enterprise Magento 2 &amp; PHP 8 development — custom extensions, checkout flows, observers, and Python-to-Magento API bridges.</p>
+                        <a href="#contact" class="service-link">
+                            Discuss Commerce
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.28s;">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                        <h3 class="service-name">Invoice &amp; ERP Automation</h3>
+                        <p class="service-desc">Automated order invoicing, credit memos, broken-invoice repair scripts, PDF billing, and Python/PHP reconciliation with accounting ERPs.</p>
+                        <a href="#contact" class="service-link">
+                            Automate Billing
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card scroll-reveal" data-reveal="up" style="--reveal-delay: 0.34s;">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                        </div>
+                        <h3 class="service-name">AI-Augmented Workflows</h3>
+                        <p class="service-desc">Leveraging Claude, Antigravity, ChatGPT, and Python LLM scripts for automated SKU enrichment, anomaly detection, and faster delivery.</p>
+                        <a href="#contact" class="service-link">
+                            Integrate AI Tools
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Animated Repricer Engine Simulation Panel -->
+                <div class="repricer-live-lab scroll-reveal" data-reveal="scale" aria-label="Live animated Python and PHP product repricer simulation">
+                    <div class="rll-header">
+                        <div class="rll-title-group">
+                            <span class="rll-dot"></span>
+                            <span class="rll-badge">LIVE REPRICER SIMULATION</span>
+                            <span class="rll-sub">Python Price Optimizer ⇄ Magento 2 PHP Sync</span>
+                        </div>
+                        <div class="rll-pipeline-steps">
+                            <span class="rll-step active" id="rep-step-1">1. Scan Competitor</span>
+                            <span class="rll-arrow">→</span>
+                            <span class="rll-step" id="rep-step-2">2. Python Margin Guard</span>
+                            <span class="rll-arrow">→</span>
+                            <span class="rll-step" id="rep-step-3">3. Sync SKU Price</span>
+                        </div>
+                    </div>
+
+                    <div class="rll-table">
+                        <div class="rll-row rll-head">
+                            <span>PRODUCT SKU</span>
+                            <span>COMPETITOR</span>
+                            <span>OPTIMAL PRICE</span>
+                            <span>MARGIN</span>
+                            <span>STATUS</span>
+                        </div>
+                        <div class="rll-row" id="rll-row-0">
+                            <span class="rll-sku">US-ELEC-104</span>
+                            <span class="rll-comp">$64.50</span>
+                            <span class="rll-opt">$62.95</span>
+                            <span class="rll-mrg">+23.4%</span>
+                            <span class="rll-stat">REPRICED ✓</span>
+                        </div>
+                        <div class="rll-row" id="rll-row-1">
+                            <span class="rll-sku">US-HOME-289</span>
+                            <span class="rll-comp">$38.20</span>
+                            <span class="rll-opt">$36.99</span>
+                            <span class="rll-mrg">+19.8%</span>
+                            <span class="rll-stat">FLOOR OK ✓</span>
+                        </div>
+                        <div class="rll-row" id="rll-row-2">
+                            <span class="rll-sku">US-TOOL-512</span>
+                            <span class="rll-comp">$119.00</span>
+                            <span class="rll-opt">$114.50</span>
+                            <span class="rll-mrg">+26.1%</span>
+                            <span class="rll-stat">SYNCED PHP ✓</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Python + PHP Advantage Grid -->
+                <div class="advantage-section">
+                    <div class="badge-wrapper scroll-reveal" data-reveal="up">
+                        <span class="badge badge-advantage mono-badge">THE DUAL-STACK EDGE</span>
+                    </div>
+                    <h3 class="section-heading text-left scroll-reveal" data-reveal="left">Why Python + PHP Together?</h3>
 
                     <div class="advantage-grid">
-                        <!-- Card 1: Enterprise (Large image background) -->
-                        <div class="advantage-card enterprise-card" style="background-image: linear-gradient(rgba(10, 11, 16, 0.85), rgba(10, 11, 16, 0.95)), url('./assets/server_rack_wires.png');">
-                            <span class="card-badge">Proven Expertise</span>
-                            <h3 class="card-heading">Enterprise Experience</h3>
+                        <div class="advantage-card enterprise-card scroll-reveal" data-reveal="left" style="background-image: linear-gradient(rgba(10, 11, 16, 0.85), rgba(10, 11, 16, 0.95)), url('./assets/server_rack_wires.png');">
+                            <span class="card-badge">USA E-Commerce Production</span>
+                            <h4 class="card-heading">4+ Years Ahmedabad → USA Experience</h4>
                             <p class="card-text">
-                                I bring over 8 years of experience working with Fortune 500 companies and high-growth startups. My approach integrates enterprise-grade reliability with the agility of a modern freelance partner.
+                                Over 4 years engineering mission-critical platforms for a USA-based company from Ahmedabad — combining Python's data/automation velocity with PHP &amp; Magento 2's enterprise commerce stability.
                             </p>
                         </div>
 
-                        <!-- Card 2: Reliability (Shield Check icon) -->
-                        <div class="advantage-card reliability-card">
+                        <div class="advantage-card reliability-card scroll-reveal" data-reveal="right">
                             <div class="card-icon">
                                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
                             </div>
-                            <h3 class="card-heading">Unwavering Reliability</h3>
+                            <h4 class="card-heading">Zero Broken Invoices</h4>
                             <p class="card-text">
-                                Technical debt is the enemy. I deliver clean, modular code that is documented, tested, and ready for long-term production. No ghosting, no missed deadlines.
+                                Auditable, fault-tolerant billing &amp; catalog pipelines. Python monitors and reconciles anomalies while PHP/Magento cleanly executes order and invoice state transitions.
                             </p>
                         </div>
 
-                        <!-- Card 3: Results-Driven -->
-                        <div class="advantage-card results-card">
-                            <h3 class="card-heading">Results-Driven</h3>
+                        <div class="advantage-card results-card scroll-reveal" data-reveal="left">
+                            <h4 class="card-heading">Data Analyst Mindset</h4>
                             <p class="card-text">
-                                I don't just build websites; I build business tools. Every line of code is written with your conversion goals and growth metrics in mind.
+                                Beyond code, I use Python &amp; SQL to analyze SKU velocity, margin leakage, and competitor pricing dynamics across massive product catalogs.
                             </p>
                             <div class="stats-row">
                                 <div class="stat-item">
-                                    <span class="stat-num">150%</span>
-                                    <span class="stat-label">avg traffic inc</span>
+                                    <span class="stat-num">50K+</span>
+                                    <span class="stat-label">SKUs Repriced</span>
                                 </div>
                                 <div class="stat-item">
-                                    <span class="stat-num">40+</span>
-                                    <span class="stat-label">happy clients</span>
+                                    <span class="stat-num">99.9%</span>
+                                    <span class="stat-label">Invoice Accuracy</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 4: Modern Stack -->
-                        <div class="advantage-card stack-card">
+                        <div class="advantage-card stack-card scroll-reveal" data-reveal="right">
                             <div class="stack-text-wrapper">
-                                <h3 class="card-heading">The Modern Stack</h3>
+                                <h4 class="card-heading">Core + AI Stack</h4>
                                 <p class="card-text">
-                                    Using the most advanced technologies to ensure your project is future-proof and hyper-performant.
+                                    Python-majority automation paired with PHP commerce and AI tools.
                                 </p>
                                 <div class="stack-tags">
-                                    <span class="stack-tag">React</span>
-                                    <span class="stack-tag">Next.js</span>
-                                    <span class="stack-tag">TypeScript</span>
-                                    <span class="stack-tag">Tailwind</span>
-                                    <span class="stack-tag">Node.js</span>
-                                    <span class="stack-tag">GraphQL</span>
+                                    <span class="stack-tag py-stack-tag">Python 3</span>
+                                    <span class="stack-tag py-stack-tag">Pandas / FastAPI</span>
+                                    <span class="stack-tag">PHP 8 / Magento 2</span>
+                                    <span class="stack-tag">MySQL</span>
+                                    <span class="stack-tag">Claude</span>
+                                    <span class="stack-tag">Antigravity</span>
+                                    <span class="stack-tag">ChatGPT</span>
                                 </div>
                             </div>
                             <div class="stack-graphic-wrapper">
                                 <svg viewBox="0 0 100 100" width="100" height="100" class="circles-graphic">
-                                    <circle cx="40" cy="50" r="30" fill="none" stroke="rgba(109, 93, 252, 0.4)" stroke-width="2" />
-                                    <circle cx="60" cy="50" r="30" fill="none" stroke="rgba(131, 117, 249, 0.4)" stroke-width="2" />
-                                    <text x="50" y="55" font-family="monospace" font-size="16" fill="currentColor" text-anchor="middle" font-weight="bold">{}</text>
+                                    <circle cx="40" cy="50" r="30" fill="none" stroke="rgba(55, 118, 171, 0.55)" stroke-width="2" />
+                                    <circle cx="60" cy="50" r="30" fill="none" stroke="rgba(139, 125, 255, 0.5)" stroke-width="2" />
+                                    <text x="50" y="55" font-family="monospace" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">PY⇄PHP</text>
                                 </svg>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
-
-            <!-- CTA Section -->
-            <section class="cta-section">
-                <div class="container text-center">
-                    <h2 class="cta-heading">Ready to Elevate Your Digital Presence?</h2>
-                    <p class="cta-subheading">
-                        Let's discuss your project requirements and build something extraordinary together. Consultations are free and focus on actionable value.
-                    </p>
-                    <div class="cta-buttons">
-                        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
-                        <a href="#projects" class="btn btn-outline">View My Portfolio</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Services-specific Footer -->
-            <footer class="footer">
-                <div class="container footer-grid">
-                    <div class="footer-brand">
-                        <span class="logo">Nisarg Bhatt</span>
-                        <p class="footer-desc">
-                            From digital craftsmanship to brands that value excellence. Engineering the future, one pixel at a time.
-                        </p>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Services</h4>
-                        <ul class="footer-links">
-                            <li><a href="#services">Development</a></li>
-                            <li><a href="#services">Design</a></li>
-                            <li><a href="#services">Marketing</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Social</h4>
-                        <ul class="footer-links">
-                            <li><a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://github.com/BhattNisargVijaykumar" target="_blank">GitHub</a></li>
-                            <li><a href="https://www.instagram.com/nisarg._bhatt._" target="_blank">Instagram</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="container footer-bottom">
-                    <p class="copyright">&copy; 2026 Nisarg Bhatt. Built with precision.</p>
-                </div>
-            </footer>
-        </div>
+            </div>
+        </section>
 
         <!-- ==========================================
-           SCREEN 3: PROJECTS
+           SECTION 4: PROJECTS (Popped Out from Broken Invoice)
            ========================================== -->
-        <div id="screen-projects" class="screen">
-            <section class="projects-hero">
-                <div class="container text-center">
-                    <div class="badge-wrapper">
-                        <span class="badge badge-projects">PORTFOLIO SHOWCASE</span>
-                    </div>
-                    <h1 class="projects-title">Selected <span class="gradient-text">Works</span></h1>
-                    <p class="projects-subtitle">
-                        A curated collection of digital experiences, ranging from full-stack web applications to premium mobile ecosystems. Each project is a testament to technical precision and user-centric design.
-                    </p>
-
-                    <!-- Projects Grid (4 cards, 2x2) -->
-                    <div class="projects-showcase-grid">
-                        <!-- Project 1 -->
-                        <article class="project-showcase-card">
-                            <div class="card-image-wrapper">
-                                <img src="./assets/nisarg_site_mockup.png" alt="Nisarg Bhatt Site Mockup">
-                            </div>
-                            <div class="card-details">
-                                <div class="card-header-row">
-                                    <div class="tech-tags">
-                                        <span class="tech-tag">React</span>
-                                        <span class="tech-tag">Tailwind</span>
-                                        <span class="tech-tag">Framer Motion</span>
-                                    </div>
-                                    <div class="project-card-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                                    </div>
-                                </div>
-                                <h3 class="project-showcase-title">Nisarg Bhatt Site</h3>
-                                <p class="project-showcase-desc">
-                                    A high-performance personal brand ecosystem built to showcase professional technical mastery. Features advanced glassmorphism effects and seamless page transitions.
-                                </p>
-                                <div class="project-showcase-btns">
-                                    <a href="#contact" class="btn btn-primary btn-sm">Case Study</a>
-                                    <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">Live Link</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 2 -->
-                        <article class="project-showcase-card">
-                            <div class="card-image-wrapper">
-                                <img src="./assets/polyglot_hub_mockup.png" alt="Polyglot Hub Mockup">
-                            </div>
-                            <div class="card-details">
-                                <div class="card-header-row">
-                                    <div class="tech-tags">
-                                        <span class="tech-tag">Next.js</span>
-                                        <span class="tech-tag">Node.js</span>
-                                        <span class="tech-tag">PostgreSQL</span>
-                                    </div>
-                                    <div class="project-card-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                                    </div>
-                                </div>
-                                <h3 class="project-showcase-title">Polyglot Hub</h3>
-                                <p class="project-showcase-desc">
-                                    A gamified language acquisition platform. Built with real-time progress tracking, AI-powered speech recognition, and a collaborative learning community module.
-                                </p>
-                                <div class="project-showcase-btns">
-                                    <a href="#contact" class="btn btn-primary btn-sm">Case Study</a>
-                                    <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">Live Link</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 3 -->
-                        <article class="project-showcase-card">
-                            <div class="card-image-wrapper">
-                                <img src="./assets/neobank_mockup.png" alt="NeoBank Ecosystem Mockup">
-                            </div>
-                            <div class="card-details">
-                                <div class="card-header-row">
-                                    <div class="tech-tags">
-                                        <span class="tech-tag">Flutter</span>
-                                        <span class="tech-tag">Firebase</span>
-                                        <span class="tech-tag">GraphQL</span>
-                                    </div>
-                                    <div class="project-card-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                                    </div>
-                                </div>
-                                <h3 class="project-showcase-title">NeoBank Ecosystem</h3>
-                                <p class="project-showcase-desc">
-                                    End-to-end mobile banking application featuring biometric security, real-time transaction analytics, and cross-platform performance optimization.
-                                </p>
-                                <div class="project-showcase-btns">
-                                    <a href="#contact" class="btn btn-primary btn-sm">Case Study</a>
-                                    <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">Live Link</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Project 4 -->
-                        <article class="project-showcase-card">
-                            <div class="card-image-wrapper">
-                                <img src="./assets/archive_mockup.png" alt="Archive v2.0 Mockup">
-                            </div>
-                            <div class="card-details">
-                                <div class="card-header-row">
-                                    <div class="tech-tags">
-                                        <span class="tech-tag">Vue.js</span>
-                                        <span class="tech-tag">GSAP</span>
-                                        <span class="tech-tag">Vite</span>
-                                    </div>
-                                    <div class="project-card-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                    </div>
-                                </div>
-                                <h3 class="project-showcase-title">Archive v2.0</h3>
-                                <p class="project-showcase-desc">
-                                    An architectural exploration of web design, focusing on typography and grid-based layouts. A preserved milestone in the evolution of digital identity.
-                                </p>
-                                <div class="project-showcase-btns">
-                                    <a href="#contact" class="btn btn-primary btn-sm">Case Study</a>
-                                    <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">Live Link</a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+        <section id="projects" class="page-section projects-hero">
+            <div class="container text-center section-popout-shell" id="projects-popout-shell">
+                <div class="manifest-pill-bar amber scroll-reveal" data-reveal="up">
+                    <span>🧾 INVOICE #INV-2026-PY FRACTURED • PROJECTS UNLOCKED</span>
                 </div>
-            </section>
+                <div class="badge-wrapper scroll-reveal" data-reveal="up">
+                    <span class="badge badge-projects mono-badge">PYTHON &amp; PHP PRODUCTION BUILDS</span>
+                </div>
+                <h2 class="projects-title scroll-reveal" data-reveal="up">Engineered <span class="gradient-text">Projects</span></h2>
+                <p class="projects-subtitle scroll-reveal" data-reveal="up">
+                    Production systems popped out from the broken invoice — built with <strong>Python</strong> alongside <strong>PHP &amp; Magento 2</strong>.
+                </p>
 
-            <!-- CTA Section -->
-            <section class="cta-section">
-                <div class="container text-center">
-                    <span class="badge badge-cta">READY TO BUILD?</span>
-                    <h2 class="cta-heading">Turn your vision into reality.</h2>
-                    <p class="cta-subheading">
-                        Whether you need a full-scale web ecosystem or a high-fidelity mobile app, I'm here to bring technical excellence to your project.
-                    </p>
-                    <div class="cta-buttons">
-                        <a href="#contact" class="btn btn-primary">Get a Quote</a>
-                        <a href="#contact" class="btn btn-outline">View Resume</a>
-                    </div>
-                </div>
-            </section>
+                <!-- Projects Grid (4 rich developer cards, 2x2) -->
+                <div class="projects-showcase-grid">
+                    <article class="project-showcase-card scroll-reveal" data-reveal="left">
+                        <div class="card-preview-window">
+                            <div class="preview-topbar">
+                                <span class="p-dots"><i></i><i></i><i></i></span>
+                                <span class="p-file">repricer_worker.py</span>
+                                <span class="p-status cyan">PYTHON • 50K+ SKUs</span>
+                            </div>
+                            <div class="preview-visual repricer-preview-ui">
+                                <div class="rep-bars">
+                                    <span style="--h: 48%"></span>
+                                    <span style="--h: 72%"></span>
+                                    <span style="--h: 60%"></span>
+                                    <span style="--h: 90%"></span>
+                                    <span style="--h: 78%"></span>
+                                    <span style="--h: 95%"></span>
+                                </div>
+                                <div class="rep-metrics">
+                                    <span>SKU #4401: $49.99 → <b>$47.45</b></span>
+                                    <span class="rep-margin">+22.4% Margin</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="card-header-row">
+                                <div class="tech-tags">
+                                    <span class="tech-tag py-tag-badge">Python 3</span>
+                                    <span class="tech-tag">Asyncio</span>
+                                    <span class="tech-tag">PHP / Magento API</span>
+                                    <span class="tech-tag">Redis</span>
+                                </div>
+                                <div class="project-card-icon">🐍</div>
+                            </div>
+                            <h3 class="project-showcase-title">Python Multi-Product Repricer Engine</h3>
+                            <p class="project-showcase-desc">
+                                Built a high-velocity Python repricing engine managing 50K+ products. Ingests competitor pricing feeds, applies min-margin floor rules, and pushes real-time price updates to Magento 2 PHP APIs.
+                            </p>
+                            <div class="project-showcase-btns">
+                                <button type="button" class="btn btn-primary btn-sm inspect-project-btn" data-project="repricer">Inspect Architecture</button>
+                                <a href="#contact" class="btn btn-outline btn-sm">Request Demo</a>
+                            </div>
+                        </div>
+                    </article>
 
-            <!-- Projects-specific Footer -->
-            <footer class="footer">
-                <div class="container footer-grid">
-                    <div class="footer-brand">
-                        <span class="logo">Nisarg Bhatt</span>
-                        <p class="footer-desc">
-                            Crafting digital excellence through clean code and innovative design systems.
-                        </p>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Social</h4>
-                        <ul class="footer-links">
-                            <li><a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://github.com/BhattNisargVijaykumar" target="_blank">GitHub</a></li>
-                            <li><a href="https://www.instagram.com/nisarg._bhatt._" target="_blank">Instagram</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Navigation</h4>
-                        <ul class="footer-links">
-                            <li><a href="#home">Home</a></li>
-                            <li><a href="#projects">Projects</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </div>
+                    <article class="project-showcase-card scroll-reveal" data-reveal="right">
+                        <div class="card-preview-window">
+                            <div class="preview-topbar">
+                                <span class="p-dots"><i></i><i></i><i></i></span>
+                                <span class="p-file">catalog_etl_analyst.py</span>
+                                <span class="p-status violet">PANDAS / SQL</span>
+                            </div>
+                            <div class="preview-visual data-preview-ui">
+                                <div class="data-grid-mini">
+                                    <span>SKU</span><span>CATEGORY</span><span>VELOCITY</span><span>MARGIN</span>
+                                    <span>US-109</span><span>Electronics</span><span class="up">▲ 18%</span><span>24.5%</span>
+                                    <span>US-248</span><span>Hardware</span><span class="up">▲ 31%</span><span>29.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="card-header-row">
+                                <div class="tech-tags">
+                                    <span class="tech-tag py-tag-badge">Python / Pandas</span>
+                                    <span class="tech-tag">MySQL Analytics</span>
+                                    <span class="tech-tag">CSV / JSON ETL</span>
+                                </div>
+                                <div class="project-card-icon">📊</div>
+                            </div>
+                            <h3 class="project-showcase-title">Python Product Data Analytics &amp; ETL Hub</h3>
+                            <p class="project-showcase-desc">
+                                Engineered Python Pandas + SQL data-analyst pipelines to clean, deduplicate, and enrich vendor product feeds — generating SKU profitability scorecards and dead-stock alerts.
+                            </p>
+                            <div class="project-showcase-btns">
+                                <button type="button" class="btn btn-primary btn-sm inspect-project-btn" data-project="data-hub">Inspect Architecture</button>
+                                <a href="#contact" class="btn btn-outline btn-sm">Request Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-showcase-card scroll-reveal" data-reveal="left">
+                        <div class="card-preview-window">
+                            <div class="preview-topbar">
+                                <span class="p-dots"><i></i><i></i><i></i></span>
+                                <span class="p-file">InvoiceSyncObserver.php</span>
+                                <span class="p-status ok">PHP 8 • MAGENTO 2</span>
+                            </div>
+                            <div class="preview-visual invoice-preview-ui">
+                                <div class="pui-row"><span>INV-98421</span><span class="pui-badge green">AUTO-PAID</span><span>$1,420.00</span></div>
+                                <div class="pui-row"><span>INV-98422</span><span class="pui-badge warn">HEALED (PY)</span><span>$685.50</span></div>
+                                <div class="pui-code"><code>$invoice-&gt;register()-&gt;syncToErp($order);</code></div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="card-header-row">
+                                <div class="tech-tags">
+                                    <span class="tech-tag">PHP 8</span>
+                                    <span class="tech-tag">Magento 2</span>
+                                    <span class="tech-tag py-tag-badge">Python Auditor</span>
+                                    <span class="tech-tag">ERP API</span>
+                                </div>
+                                <div class="project-card-icon">🧾</div>
+                            </div>
+                            <h3 class="project-showcase-title">Magento 2 Invoice &amp; ERP Reconciliation</h3>
+                            <p class="project-showcase-desc">
+                                Delivered enterprise PHP/Magento 2 order-to-invoice workflows for a USA company: automated PDF invoices, credit memos, and Python-backed broken-invoice detection &amp; repair scripts.
+                            </p>
+                            <div class="project-showcase-btns">
+                                <button type="button" class="btn btn-primary btn-sm inspect-project-btn" data-project="invoice-engine">Inspect Architecture</button>
+                                <a href="#contact" class="btn btn-outline btn-sm">Request Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-showcase-card scroll-reveal" data-reveal="right">
+                        <div class="card-preview-window">
+                            <div class="preview-topbar">
+                                <span class="p-dots"><i></i><i></i><i></i></span>
+                                <span class="p-file">ai_commerce_agent.py</span>
+                                <span class="p-status ok">AI + PYTHON</span>
+                            </div>
+                            <div class="preview-visual ai-preview-ui">
+                                <div class="ai-node-row">
+                                    <span class="ai-chip">Python</span>
+                                    <span class="ai-arrow">⇄</span>
+                                    <span class="ai-chip">Claude</span>
+                                    <span class="ai-arrow">⇄</span>
+                                    <span class="ai-chip">Antigravity</span>
+                                    <span class="ai-arrow">⇄</span>
+                                    <span class="ai-chip">ChatGPT</span>
+                                </div>
+                                <div class="ai-log-line">&gt;&gt;&gt; Enriched 4,200 SKU attributes &amp; synced PHP store ✓</div>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="card-header-row">
+                                <div class="tech-tags">
+                                    <span class="tech-tag py-tag-badge">Python</span>
+                                    <span class="tech-tag">Claude</span>
+                                    <span class="tech-tag">Antigravity</span>
+                                    <span class="tech-tag">ChatGPT</span>
+                                </div>
+                                <div class="project-card-icon">🤖</div>
+                            </div>
+                            <h3 class="project-showcase-title">AI-Augmented Python &amp; Commerce Suite</h3>
+                            <p class="project-showcase-desc">
+                                Combined Python automation with Claude, Antigravity, and ChatGPT to enrich product catalog attributes, synthesize SQL analytics, and accelerate Python + PHP module delivery.
+                            </p>
+                            <div class="project-showcase-btns">
+                                <button type="button" class="btn btn-primary btn-sm inspect-project-btn" data-project="ai-suite">Inspect Architecture</button>
+                                <a href="https://github.com/BhattNisargVijaykumar" target="_blank" class="btn btn-outline btn-sm">GitHub Profile</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div class="container footer-bottom">
-                    <p class="copyright">&copy; 2026 Nisarg Bhatt. Built with precision.</p>
-                </div>
-            </footer>
-        </div>
+            </div>
+        </section>
 
         <!-- ==========================================
-           SCREEN 4: EXPERIENCE
+           SECTION 5: CONTACT (Scroll-Activated Man Cursor + Thinking)
            ========================================== -->
-        <div id="screen-experience" class="screen">
-            <section class="experience-hero">
-                <div class="container">
-                    <div class="badge-wrapper text-center">
-                        <span class="badge badge-journey">MY JOURNEY</span>
-                    </div>
-                    <h1 class="experience-title text-center">Work Experience</h1>
-                    <p class="experience-subtitle text-center">
-                        A timeline of my professional career, technical growth, and the enterprise products I have shipped.
-                    </p>
+        <section id="contact" class="page-section contact-hero">
+            <div class="container">
+                <div class="badge-wrapper text-center scroll-reveal" data-reveal="up">
+                    <span class="badge badge-contact mono-badge">INITIATE HANDSHAKE</span>
+                </div>
+                <h2 class="contact-title text-center scroll-reveal" data-reveal="up">Contact &amp; <span class="gradient-text">Collaboration</span></h2>
+                <p class="contact-subtitle text-center scroll-reveal" data-reveal="up">
+                    Hiring a Python Software Developer, Data/Repricer Engineer, Magento PHP Specialist, or AI-Fluent Builder?<br>Send a payload below or connect directly.
+                </p>
 
-                    <!-- Elegant Timeline Grid -->
-                    <div class="timeline-container">
-                        <!-- Job 1 -->
-                        <div class="timeline-card">
-                            <div class="timeline-year">2022 - Present</div>
-                            <div class="timeline-body">
-                                <h3 class="timeline-role">Software Developer</h3>
-                                <h4 class="timeline-company">Cybercom Creation</h4>
-                                <p class="timeline-desc">
-                                    Leading the development of complex enterprise web products, headless commerce sites, and premium design systems. Refactored high-traffic legacy applications, resulting in a 40% improvement in performance and SEO rankings.
-                                </p>
+                <div class="contact-layout-grid">
+                    <!-- Contact details -->
+                    <div class="contact-details-panel scroll-reveal" data-reveal="left">
+                        <h3 class="panel-heading">Direct Endpoints</h3>
+                        <p class="panel-desc">Available for Python / full-stack engineering roles, USA remote teams, and high-impact e-commerce consulting.</p>
+
+                        <div class="direct-contact-list">
+                            <div class="direct-contact-item">
+                                <div class="direct-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </div>
+                                <div class="direct-info">
+                                    <span>Email</span>
+                                    <a href="mailto:bhattnisargv@gmail.com" class="direct-email-link"><strong>bhattnisargv@gmail.com</strong></a>
+                                </div>
+                            </div>
+                            <div class="direct-contact-item">
+                                <div class="direct-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                </div>
+                                <div class="direct-info">
+                                    <span>Base &amp; Timezone</span>
+                                    <strong>Ahmedabad, India • USA Overlap Ready</strong>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Job 2 -->
-                        <div class="timeline-card">
-                            <div class="timeline-year">2020 - 2022</div>
-                            <div class="timeline-body">
-                                <h3 class="timeline-role">Jr. Software Developer</h3>
-                                <h4 class="timeline-company">Freelance Consulting</h4>
-                                <p class="timeline-desc">
-                                    Collaborated directly with founders and product teams globally to deliver robust full-stack applications. Developed bespoke SaaS dashboard interfaces, optimized frontend animations, and integrated third-party platforms.
-                                </p>
-                            </div>
+                        <div class="social-row">
+                            <a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank" class="social-btn" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            </a>
+                            <a href="https://github.com/BhattNisargVijaykumar" target="_blank" class="social-btn" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
+                            <a href="https://www.instagram.com/nisarg._bhatt._" target="_blank" class="social-btn" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Modern Tech Stack Dashboard -->
-                    <div class="skills-dashboard">
-                        <h2 class="dashboard-title text-center">The Modern Stack</h2>
-                        <div class="tech-grid">
-                            <div class="tech-item">
-                                <div class="tech-item-name">Next.js / React</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 95%;"></div></div>
+                    <!-- Contact form -->
+                    <div class="contact-form-panel scroll-reveal" data-reveal="right" id="contact-form-panel">
+                        <form id="contact-form" class="glass-form">
+                            <div id="form-message" class="form-msg"></div>
+                            <div class="form-field">
+                                <label for="form-name">Name</label>
+                                <input type="text" id="form-name" placeholder="Jane Smith" required>
                             </div>
-                            <div class="tech-item">
-                                <div class="tech-item-name">Node.js</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 85%;"></div></div>
+                            <div class="form-field">
+                                <label for="form-email">Email</label>
+                                <input type="email" id="form-email" placeholder="jane@company.com" required>
                             </div>
-                            <div class="tech-item">
-                                <div class="tech-item-name">TypeScript</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 90%;"></div></div>
+                            <div class="form-field">
+                                <label for="form-msg">Project / Role Payload</label>
+                                <textarea id="form-msg" rows="5" placeholder="Tell me about your Python, data, repricer, Magento PHP, or AI engineering needs..." required></textarea>
                             </div>
-                            <div class="tech-item">
-                                <div class="tech-item-name">Tailwind / CSS</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 95%;"></div></div>
-                            </div>
-                            <div class="tech-item">
-                                <div class="tech-item-name">PostgreSQL</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 80%;"></div></div>
-                            </div>
-                            <div class="tech-item">
-                                <div class="tech-item-name">Figma / UI/UX</div>
-                                <div class="tech-progress-bg"><div class="tech-progress-fill" style="width: 85%;"></div></div>
-                            </div>
-                        </div>
+                            <div id="mobile-man-slot" class="mobile-man-slot" aria-hidden="true"></div>
+                            <button type="submit" class="btn btn-primary btn-block">Transmit Message →</button>
+                        </form>
                     </div>
                 </div>
-            </section>
-
-            <!-- Experience CTA -->
-            <section class="cta-section">
-                <div class="container text-center">
-                    <h2 class="cta-heading">Want to discuss my enterprise capabilities?</h2>
-                    <p class="cta-subheading">I'm available to consult on technical strategy, frontend performance, or architecture.</p>
-                    <div class="cta-buttons">
-                        <a href="#contact" class="btn btn-primary">Let's Connect</a>
-                        <a href="mailto:bhattnisargv@gmail.com" class="btn btn-outline">Email Direct</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience-specific Footer -->
-            <footer class="footer">
-                <div class="container footer-grid">
-                    <div class="footer-brand">
-                        <span class="logo">Nisarg Bhatt</span>
-                        <p class="footer-desc">
-                            Delivering enterprise-ready web architectures and premium visual solutions.
-                        </p>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Navigation</h4>
-                        <ul class="footer-links">
-                            <li><a href="#home">Home</a></li>
-                            <li><a href="#services">Services</a></li>
-                            <li><a href="#projects">Projects</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Contact</h4>
-                        <p class="footer-info">Based in India. Available for Remote Work globally.</p>
-                        <p class="footer-email">bhattnisargv@gmail.com</p>
-                    </div>
-                </div>
-                <div class="container footer-bottom">
-                    <p class="copyright">&copy; 2026 Nisarg Bhatt. Built with precision.</p>
-                </div>
-            </footer>
-        </div>
+            </div>
+        </section>
 
         <!-- ==========================================
-           SCREEN 5: CONTACT
+           GLOBAL SINGLE-PAGE FOOTER
            ========================================== -->
-        <div id="screen-contact" class="screen">
-            <section class="contact-hero">
-                <div class="container">
-                    <div class="badge-wrapper text-center">
-                        <span class="badge badge-contact">GET IN TOUCH</span>
-                    </div>
-                    <h1 class="contact-title text-center">Contact & Collaboration</h1>
-                    <p class="contact-subtitle text-center">
-                        Ready to elevate your digital products or build your next scalable app? Let's discuss your requirements.
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <span class="logo dev-logo"><span class="logo-bracket">def </span>nisarg_bhatt()<span class="logo-bracket">:</span></span>
+                    <p class="footer-desc">
+                        Python Software Engineer (Majority Stack) with 4+ years PHP/Magento 2 e-commerce, repricer, invoice automation &amp; data analytics experience.
                     </p>
-
-                    <div class="contact-layout-grid">
-                        <!-- Contact details -->
-                        <div class="contact-details-panel">
-                            <h2 class="panel-heading">Direct Contact</h2>
-                            <p class="panel-desc">Feel free to reach out via email or follow me on my social channels.</p>
-                            
-                            <div class="direct-contact-list">
-                                <div class="direct-contact-item">
-                                    <div class="direct-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                                    </div>
-                                    <div class="direct-info">
-                                        <span>Email</span>
-                                        <strong>bhattnisargv@gmail.com</strong>
-                                    </div>
-                                </div>
-                                <div class="direct-contact-item">
-                                    <div class="direct-icon">
-                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                                    </div>
-                                    <div class="direct-info">
-                                        <span>Availability</span>
-                                        <strong>Remote Work & India-based Roles</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="social-row">
-                                <a href="https://linkedin.com/" target="_blank" class="social-btn" aria-label="LinkedIn">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                                </a>
-                                <a href="https://github.com/" target="_blank" class="social-btn" aria-label="GitHub">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                                <a href="https://twitter.com/" target="_blank" class="social-btn" aria-label="Twitter">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Contact form -->
-                        <div class="contact-form-panel">
-                            <form id="contact-form" class="glass-form">
-                                <div id="form-message" class="form-msg"></div>
-                                <div class="form-field">
-                                    <label for="form-name">Name</label>
-                                    <input type="text" id="form-name" placeholder="John Doe" required>
-                                </div>
-                                <div class="form-field">
-                                    <label for="form-email">Email</label>
-                                    <input type="email" id="form-email" placeholder="john@example.com" required>
-                                </div>
-                                <div class="form-field">
-                                    <label for="form-msg">Message</label>
-                                    <textarea id="form-msg" rows="5" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
-                                </div>
-                                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                            </form>
-                        </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Sections</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Connect</h4>
+                    <p class="footer-info">Ahmedabad, India • USA Remote Ready.</p>
+                    <a href="mailto:bhattnisargv@gmail.com" class="footer-email">bhattnisargv@gmail.com</a>
+                    <div class="footer-social-inline">
+                        <a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank">LinkedIn</a> ·
+                        <a href="https://github.com/BhattNisargVijaykumar" target="_blank">GitHub</a> ·
+                        <a href="https://www.instagram.com/nisarg._bhatt._" target="_blank">Instagram</a>
                     </div>
                 </div>
-            </section>
-
-            <!-- Contact-specific Footer -->
-            <footer class="footer">
-                <div class="container footer-grid">
-                    <div class="footer-brand">
-                        <span class="logo">Nisarg Bhatt</span>
-                        <p class="footer-desc">
-                            Engineered with passion. Built for scale. Let's make things happen.
-                        </p>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Links</h4>
-                        <ul class="footer-links">
-                            <li><a href="https://www.linkedin.com/in/nisarg-bhatt03" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://github.com/BhattNisargVijaykumar" target="_blank">GitHub</a></li>
-                            <li><a href="https://www.instagram.com/nisarg._bhatt._" target="_blank">Instagram</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">Location</h4>
-                        <p class="footer-info">India & Remote</p>
-                        <p class="footer-email">bhattnisargv@gmail.com</p>
-                    </div>
-                </div>
-                <div class="container footer-bottom">
-                    <p class="copyright">&copy; 2026 Nisarg Bhatt. Built with precision.</p>
-                </div>
-            </footer>
-        </div>
+            </div>
+            <div class="container footer-bottom">
+                <p class="copyright">&copy; 2026 Nisarg Bhatt. Python + PHP + AI Engineering.</p>
+            </div>
+        </footer>
 
     </main>
+
+    <!-- Interactive Contact Man Cursor & Thinking Companion -->
+    <div id="contact-man-companion" class="man-companion" aria-hidden="true">
+        <div class="man-thought-bubble" id="man-thought-bubble">
+            <span class="thought-dots"><i></i><i></i><i></i></span>
+            <span class="thought-text" id="man-thought-text">Thinking...</span>
+        </div>
+        <svg class="man-svg" viewBox="0 0 80 96" width="68" height="82">
+            <circle cx="8" cy="8" r="4" fill="#22d3ee" class="man-pointer-dot"/>
+            <ellipse cx="42" cy="90" rx="18" ry="4" fill="rgba(0,0,0,0.45)"/>
+            <path d="M35 66 L33 85" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" class="man-leg-l"/>
+            <path d="M47 66 L49 85" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" class="man-leg-r"/>
+            <rect x="28" y="38" width="26" height="30" rx="9" fill="#6d5dfc" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="41" y="56" font-family="monospace" font-size="9" font-weight="700" fill="#ffd43b" text-anchor="middle">&lt;/&gt;</text>
+            <path d="M29 44 L12 14" stroke="#8b7dff" stroke-width="4.5" stroke-linecap="round" class="man-arm-point"/>
+            <path d="M53 45 Q62 56 54 62" stroke="#8b7dff" stroke-width="4.5" stroke-linecap="round" fill="none" class="man-arm-idle"/>
+            <path d="M53 45 Q64 38 49 32" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round" fill="none" class="man-arm-think"/>
+            <g class="man-head">
+                <circle cx="41" cy="24" r="13" fill="#fde68a" stroke="#f59e0b" stroke-width="1.4"/>
+                <path d="M28 22 C29 10, 53 10, 54 22 C49 16, 33 16, 28 22 Z" fill="#1e293b"/>
+                <rect x="32" y="21" width="7" height="5" rx="1.5" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                <rect x="43" y="21" width="7" height="5" rx="1.5" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+                <line x1="39" y1="23.5" x2="43" y2="23.5" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="35.5" cy="23.5" r="1.2" fill="#0f172a" class="man-eye-l"/>
+                <circle cx="46.5" cy="23.5" r="1.2" fill="#0f172a" class="man-eye-r"/>
+                <path d="M37 31 Q41 34 45 31" stroke="#0f172a" stroke-width="1.5" fill="none" stroke-linecap="round" class="man-mouth-smile"/>
+                <line x1="38" y1="31.5" x2="44" y2="31.5" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" class="man-mouth-think"/>
+            </g>
+        </svg>
+    </div>
 
     <!-- Global App JS Logic -->
     <script src="app.js"></script>
